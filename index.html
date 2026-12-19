@@ -816,5 +816,7 @@ document.addEventListener('keydown', e => {
 });
 </script>
 
+<style id="mobile-legible-css">@media(max-width:600px){html,body{overflow-x:hidden}img,svg,video,iframe{max-width:100%}.wheelbox,.wheelbox svg{max-width:100%!important;width:100%!important;height:auto!important}}</style>
+<script id="mobile-legible">(function(){if(innerWidth>600)return;var busy=0;function fix(){busy=0;var a=document.body.getElementsByTagName('*');for(var i=0;i<a.length;i++){var e=a[i];if(e instanceof SVGElement||/^(SCRIPT|STYLE|SVG)$/i.test(e.tagName))continue;for(var n=e.firstChild;n;n=n.nextSibling){if(n.nodeType===3&&n.textContent.trim().length>1){if(parseFloat(getComputedStyle(e).fontSize)<13)e.style.fontSize='13px';break}}}}function later(){if(!busy){busy=1;setTimeout(fix,120)}}addEventListener('load',function(){fix();setTimeout(fix,1500);new MutationObserver(later).observe(document.body,{childList:true,subtree:true})})})();</script>
 </body>
 </html>
